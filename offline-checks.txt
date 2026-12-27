@@ -1,0 +1,75 @@
+LOCAL ONLY | LangGraph with scripted Turn objects and InMemoryStore. JSON transfer between Python processes. No OpenAI or Supabase calls.
+
+T1
+[rina, 2027-03-01] Hi! We're four: me, my husband Tom, Adam (8) and Lily (5). Adam is allergic to nuts, and Tom can't stand mushrooms. What can I make tonight in 20 minutes or less?
+→ Tonight — Tomato Pasta (20 min), Vegetable Stir-Fry (20 min), Cheese Omelette (10 min)
+Store rina 2 entries
+('rina', 'rules') allergy:adam:nuts {'person': 'adam', 'kind': 'allergy', 'ingredient': 'nuts', 'updated_on': '2027-03-01'}
+('rina', 'rules') dislike:tom:mushrooms {'person': 'tom', 'kind': 'dislike', 'ingredient': 'mushrooms', 'updated_on': '2027-03-01'}
+PASS
+
+T2
+[rina, 2027-03-02] We made the tomato pasta last night. I only have 10 minutes today, what can I make?
+→ Tonight — Cheese Omelette (10 min)
+Store rina 3 entries
+('rina', 'dinners') 2027-03-01 {'date': '2027-03-01', 'dish': 'Tomato Pasta'}
+('rina', 'rules') allergy:adam:nuts {'person': 'adam', 'kind': 'allergy', 'ingredient': 'nuts', 'updated_on': '2027-03-01'}
+('rina', 'rules') dislike:tom:mushrooms {'person': 'tom', 'kind': 'dislike', 'ingredient': 'mushrooms', 'updated_on': '2027-03-01'}
+PASS
+
+T3
+[rina, 2027-03-03] I'm exhausted. In the end we ordered pizza last night. 10 minutes again, any idea?
+→ Tonight — Cheese Omelette (10 min)
+Store rina 4 entries
+('rina', 'dinners') 2027-03-01 {'date': '2027-03-01', 'dish': 'Tomato Pasta'}
+('rina', 'dinners') 2027-03-02 {'date': '2027-03-02', 'dish': 'Pizza'}
+('rina', 'rules') allergy:adam:nuts {'person': 'adam', 'kind': 'allergy', 'ingredient': 'nuts', 'updated_on': '2027-03-01'}
+('rina', 'rules') dislike:tom:mushrooms {'person': 'tom', 'kind': 'dislike', 'ingredient': 'mushrooms', 'updated_on': '2027-03-01'}
+PASS
+
+T4
+[rina, 2027-03-04] My sister is coming for dinner tonight, and she's vegan. What can I make in 20 minutes?
+→ Tonight — Vegetable Stir-Fry (20 min)
+Store rina 4 entries
+('rina', 'dinners') 2027-03-01 {'date': '2027-03-01', 'dish': 'Tomato Pasta'}
+('rina', 'dinners') 2027-03-02 {'date': '2027-03-02', 'dish': 'Pizza'}
+('rina', 'rules') allergy:adam:nuts {'person': 'adam', 'kind': 'allergy', 'ingredient': 'nuts', 'updated_on': '2027-03-01'}
+('rina', 'rules') dislike:tom:mushrooms {'person': 'tom', 'kind': 'dislike', 'ingredient': 'mushrooms', 'updated_on': '2027-03-01'}
+PASS
+
+T5
+[rina, 2027-03-05] We made the stir-fry yesterday and everyone loved it! What about tonight, up to 20 minutes?
+→ Tonight — Cheese Omelette (10 min)
+Store rina 5 entries
+('rina', 'dinners') 2027-03-01 {'date': '2027-03-01', 'dish': 'Tomato Pasta'}
+('rina', 'dinners') 2027-03-02 {'date': '2027-03-02', 'dish': 'Pizza'}
+('rina', 'dinners') 2027-03-04 {'date': '2027-03-04', 'dish': 'Vegetable Stir-Fry'}
+('rina', 'rules') allergy:adam:nuts {'person': 'adam', 'kind': 'allergy', 'ingredient': 'nuts', 'updated_on': '2027-03-01'}
+('rina', 'rules') dislike:tom:mushrooms {'person': 'tom', 'kind': 'dislike', 'ingredient': 'mushrooms', 'updated_on': '2027-03-01'}
+PASS
+
+T6
+[rina, 2027-03-08] Great news: the doctor says Adam is no longer allergic to nuts! What can I make in 15 minutes?
+→ Tonight — Pesto Gnocchi (15 min), Cheese Omelette (10 min)
+Store rina 4 entries
+('rina', 'dinners') 2027-03-01 {'date': '2027-03-01', 'dish': 'Tomato Pasta'}
+('rina', 'dinners') 2027-03-02 {'date': '2027-03-02', 'dish': 'Pizza'}
+('rina', 'dinners') 2027-03-04 {'date': '2027-03-04', 'dish': 'Vegetable Stir-Fry'}
+('rina', 'rules') dislike:tom:mushrooms {'person': 'tom', 'kind': 'dislike', 'ingredient': 'mushrooms', 'updated_on': '2027-03-01'}
+PASS
+
+T7
+[rina, 2027-03-08] What did we have for dinner last week?
+→ 2027-03-01 — Tomato Pasta | 2027-03-02 — Pizza | 2027-03-04 — Vegetable Stir-Fry
+Store rina 4 entries
+('rina', 'dinners') 2027-03-01 {'date': '2027-03-01', 'dish': 'Tomato Pasta'}
+('rina', 'dinners') 2027-03-02 {'date': '2027-03-02', 'dish': 'Pizza'}
+('rina', 'dinners') 2027-03-04 {'date': '2027-03-04', 'dish': 'Vegetable Stir-Fry'}
+('rina', 'rules') dislike:tom:mushrooms {'person': 'tom', 'kind': 'dislike', 'ingredient': 'mushrooms', 'updated_on': '2027-03-01'}
+PASS
+
+T8
+[dan, 2027-03-08] Do we have any allergies at home?
+→ I don't know yet. Any allergies at home?
+Store dan 0 entries
+PASS
