@@ -17,3 +17,7 @@ The caller supplies the family and date. Family-scoped thread IDs isolate the Po
 The guest's vegan diet applies to tonight's query only. Exhaustion and minutes available expire with the request. A proposed omelette is not proof of dinner. Ages and household size cannot affect this catalogue's filters. “Everyone loved it” is not a standing instruction. Six repetitions might justify asking about a preference, never silently creating one.
 
 I rejected one rolling conversation summary. It could confuse the omelette suggestion with dinner, preserve a revoked allergy, or lose the exact meal date. Separate keys allow corrections without rewriting unrelated facts.
+
+
+## Revision after the first live run
+The keys and namespaces stayed the same. T2 and T3 showed that a request for a suggestion could overshadow a report about yesterday. T4 showed that a visitor could be treated as a household member. A reconciliation step now reads explicit reports such as “we made … yesterday” and applies same-evening guest rules only to the current search. It also recognizes explicit doctor clearance. The short English patterns are intentionally limited. Mixed permanent and temporary updates in a single guest message need further work.
